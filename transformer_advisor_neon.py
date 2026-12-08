@@ -19,11 +19,19 @@ import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 import customtkinter as ctk
 import numpy as np
+import os
 
 import matplotlib
 matplotlib.use("TkAgg")
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg, NavigationToolbar2Tk
+
+# Render has no desktop display or Tkinter support. When an existing service is
+# still configured to run this legacy desktop entry point, delegate to app.py.
+if os.environ.get("RENDER") == "true":
+    web_app = os.path.join(os.path.dirname(__file__), "app.py")
+    exec(compile(open(web_app, "r", encoding="utf-8").read(), web_app, "exec"))
+    raise SystemExit
 
 # Default Dark Appearance
 ctk.set_appearance_mode("Dark")
