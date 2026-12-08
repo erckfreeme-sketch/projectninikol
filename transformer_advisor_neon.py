@@ -13,18 +13,7 @@ Description: Neon Midnight-Violet UI inspired by modern telemetry dashboards.
 ==============================================================================
 """
 
-import csv
-import math
-import tkinter as tk
-from tkinter import ttk, messagebox, filedialog
-import customtkinter as ctk
-import numpy as np
 import os
-
-import matplotlib
-matplotlib.use("TkAgg")
-from matplotlib.figure import Figure
-from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg, NavigationToolbar2Tk
 
 # Render has no desktop display or Tkinter support. When an existing service is
 # still configured to run this legacy desktop entry point, delegate to app.py.
@@ -32,6 +21,18 @@ if os.environ.get("RENDER") == "true":
     web_app = os.path.join(os.path.dirname(__file__), "app.py")
     exec(compile(open(web_app, "r", encoding="utf-8").read(), web_app, "exec"))
     raise SystemExit
+
+import csv
+import math
+import tkinter as tk
+from tkinter import ttk, messagebox, filedialog
+import customtkinter as ctk
+import numpy as np
+
+import matplotlib
+matplotlib.use("TkAgg")
+from matplotlib.figure import Figure
+from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg, NavigationToolbar2Tk
 
 # Default Dark Appearance
 ctk.set_appearance_mode("Dark")
@@ -808,7 +809,7 @@ class TransformerAdvisorNeonApp(ctk.CTk):
         self.m2_table.column("%VR", width=60, anchor="center")
         self.m2_table.pack(fill=tk.X, pady=(4, 5))
 
-        # Right Gauges + Glowing Spline Area
+        # Right Gauges + Glowing Spline Area Chart
         right_area = ctk.CTkFrame(self.tab2, fg_color="transparent")
         right_area.grid(row=0, column=1, sticky="nsew", padx=(4, 4), pady=4)
         right_area.grid_rowconfigure(1, weight=1)
